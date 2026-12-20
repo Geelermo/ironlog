@@ -1,30 +1,24 @@
-# IronLog iPhone workout tracker
+IronLog v5 — expanded training tracker
 
-This is a no-subscription, browser-based workout tracker designed for iPhone.
+Update your existing GitHub Pages site:
+1. Export a backup from the current app before updating.
+2. Unzip this package.
+3. In the GitHub repository root, upload and replace index.html and sw.js.
+4. Commit the changes to the main branch.
+5. Open the site in Safari and refresh. If the old version remains, close the app and reopen it after a short wait for the service worker cache to update.
 
-## Features
-- Five-day training split plus optional biceps and triceps sessions
-- Log weight, reps, and completed sets for each exercise
-- Record body weight and view a simple trend chart
-- Workout history
-- Export/import JSON backups
-- Local browser storage; no account or subscription
+New features:
+- Rest timer with 60/90/120-second presets and automatic 90-second start after marking a set complete.
+- Last-workout comparison beside each exercise.
+- Personal records and estimated one-rep max.
+- Weekly muscle-group set volume estimates.
+- Progress photos, compressed and stored locally.
+- Weekly training/cardio analytics and 28-day consistency calendar.
+- Workout editor, add exercise, and substitute exercise.
+- Cardio logging (duration, distance, heart rate, speed, incline).
+- Daily calorie and protein totals with editable targets.
+- Rolling local backup and full JSON export/import.
 
-## Important: hosting is required for Home Screen installation
-For the full app-like experience (offline caching and Add to Home Screen), publish these files to an HTTPS static host such as GitHub Pages.
+Data note: IronLog remains a client-side app. Data is stored in Safari on this iPhone. The rolling backup is also on this device; it is not cloud sync and does not protect against device loss or clearing website data. Export JSON backups regularly and store them somewhere separate. Photos are included in exported backups and may make the file large.
 
-### Easiest route: GitHub Pages
-1. On iPhone or computer, create/sign in to a GitHub account.
-2. Create a new public repository named `ironlog`.
-3. Upload all files from this folder to the repository root.
-4. In repository Settings → Pages, choose Deploy from a branch, select `main` and `/ (root)`, then Save.
-5. Wait for GitHub Pages to publish the site. Open the published HTTPS URL in Safari on your iPhone.
-6. Tap Share → Add to Home Screen → Add.
-
-You can also host it on another HTTPS static hosting service. The site does not send workout data to a server; entries are saved in Safari's local storage on that iPhone.
-
-## Data warning
-Browser data can be lost if Safari website data is cleared or the device is reset. Use Progress → Export backup regularly. Import backup restores it.
-
-## Editing
-The routines and app logic are in `index.html`. No build step is required.
+Existing data compatibility: The app keeps the same localStorage key (ironlog-data) and migrates missing fields on load.
